@@ -1,0 +1,31 @@
+#!/usr/bin/env harding
+#
+# JWT Token class
+# Provides JWT (JSON Web Token) functionality
+#
+
+JWTToken := Object derive: #()
+
+# Class methods
+JWTToken class>>new <primitive primitiveJWTTokenNew>
+
+# Create a token from claims and secret (HMAC)
+JWTToken class>>fromClaims: claims secret: secret <primitive primitiveJWTTokenFromClaims:secret:>
+
+# Parse an existing JWT string
+JWTToken class>>fromString: tokenString <primitive primitiveJWTTokenFromString:>
+
+# Instance methods
+JWTToken>>claims <primitive primitiveJWTTokenClaims>
+JWTToken>>header <primitive primitiveJWTTokenHeader>
+JWTToken>>verifySecret: secret algorithm: algorithm <primitive primitiveJWTTokenVerifySecret:algorithm:>
+JWTToken>>isExpired <primitive primitiveJWTTokenIsExpired>
+JWTToken>>toString <primitive primitiveJWTTokenToString>
+
+# Algorithms for verification
+JWTToken class>>HS256 [ ^ #HS256 ]
+JWTToken class>>HS384 [ ^ #HS384 ]
+JWTToken class>>HS512 [ ^ #HS512 ]
+JWTToken class>>RS256 [ ^ #RS256 ]
+JWTToken class>>RS384 [ ^ #RS384 ]
+JWTToken class>>RS512 [ ^ #RS512 ]

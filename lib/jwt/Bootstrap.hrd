@@ -1,0 +1,6 @@
+#!/usr/bin/env harding
+#
+# JWT Bootstrap - Loads JWT classes
+#
+
+Harding load: "lib/jwt/JWTToken.hrd".

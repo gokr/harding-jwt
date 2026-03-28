@@ -1,0 +1,29 @@
+#!/usr/bin/env harding
+#
+# JWT Create and Verify example
+#
+
+Harding load: "lib/jwt/Bootstrap.hrd".
+
+# Create claims
+claims := #{
+    "sub" -> "1234567890",
+    "name" -> "John Doe",
+    "email" -> "john@example.com",
+    "iat" -> (DateAndTime now asUnixTime),
+    "exp" -> ((DateAndTime now asUnixTime) + 3600)
+}.
+
+# Create and sign token with HMAC
+token := JWTToken fromClaims: claims secret: "my-secret-key".
+
+"Token: " print. token toString print.
+
+# Get claims
+retrievedClaims := token claims.
+"Subject: " print. (retrievedClaims at: "sub") print.
+"Name: " print. (retrievedClaims at: "name") print.
+
+# Verify token
+isValid := token verifySecret: "my-secret-key" algorithm: #HS256.
+"Token is valid: " print. isValid printString print.
