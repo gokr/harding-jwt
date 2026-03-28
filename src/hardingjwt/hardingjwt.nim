@@ -9,11 +9,11 @@ import harding/interpreter/objects
 import harding/interpreter/vm
 import harding/packages/package_api
 
-import ./jwt/jwttoken
+import ./jwttoken
 
 const
-  BootstrapHrd = staticRead("../lib/jwt/Bootstrap.hrd")
-  JWTTokenHrd = staticRead("../lib/jwt/JWTToken.hrd")
+  BootstrapHrd = staticRead("../../lib/jwt/Bootstrap.hrd")
+  JWTTokenHrd = staticRead("../../lib/jwt/JWTToken.hrd")
 
 ## ============================================================================
 ## Primitive Registration

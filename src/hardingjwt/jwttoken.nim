@@ -8,6 +8,59 @@ import jwt
 import harding/core/types
 import harding/interpreter/objects
 
+# Convert NodeValue to JsonNode
+proc nodeToJson*(val: NodeValue): JsonNode =
+  case val.kind
+  of vkNil:
+    return newJNull()
+  of vkBool:
+    return newJBool(val.boolVal)
+  of vkInt:
+    return newJInt(val.intVal)
+  of vkFloat:
+    return newJFloat(val.floatVal)
+  of vkString:
+    return newJString(val.strVal)
+  of vkSymbol:
+    return newJString(val.symVal)
+  of vkTable:
+    result = newJObject()
+    for key, value in val.tableVal.pairs:
+      if key.kind == vkString:
+        result[key.strVal] = nodeToJson(value)
+      else:
+        result[$key] = nodeToJson(value)
+  of vkArray:
+    result = newJArray()
+    for item in val.arrayVal:
+      result.add(nodeToJson(item))
+  else:
+    return newJNull()
+
+# Convert JsonNode to NodeValue
+proc jsonToNode*(json: JsonNode): NodeValue =
+  case json.kind
+  of JNull:
+    return nilValue()
+  of JBool:
+    return json.getBool().toValue()
+  of JInt:
+    return json.getInt().toValue()
+  of JFloat:
+    return json.getFloat().toValue()
+  of JString:
+    return json.getStr().toValue()
+  of JObject:
+    var table = initTable[NodeValue, NodeValue]()
+    for key, value in json.pairs:
+      table[key.toValue()] = jsonToNode(value)
+    return table.toValue()
+  of JArray:
+    var arr = newSeq[NodeValue]()
+    for item in json.items:
+      arr.add(jsonToNode(item))
+    return arr.toValue()
+
 type
   JWTTokenData = object
     token: JWT
@@ -76,7 +129,8 @@ proc jwtTokenFromClaimsImpl*(interp: var Interpreter, self: Instance,
     # Build JWT from claims
     var claims = newJObject()
     for key, value in claimsDict.tableVal.pairs:
-      claims[key] = value.toJson()
+      let keyStr = if key.kind == vkString: key.strVal elif key.kind == vkSymbol: key.symVal else: $key
+      claims[keyStr] = value.nodeToJson()
 
     # Create header
     let header = %*{
@@ -175,10 +229,10 @@ proc jwtTokenClaimsImpl*(interp: var Interpreter, self: Instance,
   let dataPtr = cast[ptr JWTTokenData](self.nimValue)
 
   try:
-    var table = newTable[string, NodeValue]()
+    var table = initTable[NodeValue, NodeValue]()
     
     for key, value in dataPtr.token.claims.pairs:
-      table[key] = value.node.toValue()
+      table[key.toValue()] = value.node.jsonToNode()
     
     return table.toValue()
   except:
@@ -195,10 +249,12 @@ proc jwtTokenHeaderImpl*(interp: var Interpreter, self: Instance,
   let dataPtr = cast[ptr JWTTokenData](self.nimValue)
 
   try:
-    var table = newTable[string, NodeValue]()
+    var table = initTable[NodeValue, NodeValue]()
     
-    for key, value in dataPtr.token.header.pairs:
-      table[key] = value.node.toValue()
+    # header is a JsonNode, iterate over its fields
+    if dataPtr.token.header.kind == JObject:
+      for key, value in dataPtr.token.header.pairs:
+        table[key.toValue()] = value.jsonToNode()
     
     return table.toValue()
   except:

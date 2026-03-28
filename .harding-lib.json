@@ -1,9 +1,13 @@
 {
   "name": "jwt",
   "version": "0.1.0",
+  "installedAt": "2026-03-28T22:24:06Z",
+  "source": "https://github.com/gokr/harding-jwt.git",
+  "commit": "21452f3a7964e08cbfc8a1f0d67f00475c8cb6fd",
   "description": "JWT (JSON Web Token) wrapper for Harding",
   "author": "Göran Krampe",
-  "license": "MIT",
-  "bootstrapPath": "lib/jwt/Bootstrap.hrd",
-  "compileFlag": "harding_jwt"
+  "requires": [
+    "nim >= 2.0.0",
+    "jwt"
+  ]
 }
