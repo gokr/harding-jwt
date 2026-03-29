@@ -10,15 +10,15 @@ JWTToken := Object derive: #()
 JWTToken class>>new <primitive primitiveJWTTokenNew>
 
 # Create a token from claims and secret (HMAC)
-JWTToken class>>fromClaims: claims secret: secret <primitive primitiveJWTTokenFromClaims:secret:>
+JWTToken class>>fromClaims: claims secret: secret <primitive primitiveJWTTokenFromClaims: claims secret: secret>
 
 # Parse an existing JWT string
-JWTToken class>>fromString: tokenString <primitive primitiveJWTTokenFromString:>
+JWTToken class>>fromString: tokenString <primitive primitiveJWTTokenFromString: tokenString>
 
 # Instance methods
 JWTToken>>claims <primitive primitiveJWTTokenClaims>
 JWTToken>>header <primitive primitiveJWTTokenHeader>
-JWTToken>>verifySecret: secret algorithm: algorithm <primitive primitiveJWTTokenVerifySecret:algorithm:>
+JWTToken>>verifySecret: secret algorithm: algorithm <primitive primitiveJWTTokenVerifySecret: secret algorithm: algorithm>
 JWTToken>>isExpired <primitive primitiveJWTTokenIsExpired>
 JWTToken>>toString <primitive primitiveJWTTokenToString>
 

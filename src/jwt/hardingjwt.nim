@@ -157,7 +157,7 @@ proc registerJWTPrimitives(interp: var Interpreter) {.nimcall.} =
 ## Package Installation
 ## ============================================================================
 
-proc installJWT*(interp: var Interpreter) =
+proc installJwt*(interp: var Interpreter) =
   ## Install the JWT package into Harding
 
   let spec = HardingPackageSpec(
